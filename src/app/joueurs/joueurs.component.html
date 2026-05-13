@@ -1,0 +1,39 @@
+<div class="container">
+  <div class="card shadow mb-4">
+    <div class="card-body">
+
+      <table class="table table-striped">
+
+        <thead>
+          <tr>
+            <th colspan="5" class="text-center">
+              Liste de Joueurs
+            </th>
+          </tr>
+
+          <tr>
+            <th>Id</th>
+            <th>Nom</th>
+            <th>Poste</th>
+            <th>Date de création</th>
+            <th>Equipe</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (joueur of joueurs; track joueur.idJoueur) {
+            <tr>
+              <td>{{ joueur.idJoueur }}</td>
+              <td>{{ joueur.nomJoueur }}</td>
+              <td>{{ joueur.poste }}</td>
+              <td>{{ joueur.dateCreation | date:'dd/MM/yyyy' }}</td>
+              <td>{{ joueur.equipe?.nomEquipe }}</td>
+            </tr>
+          }
+        </tbody>
+
+      </table>
+
+    </div>
+  </div>
+</div>
